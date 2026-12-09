@@ -7,7 +7,7 @@ import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
-import javax.swing.JScrollBar;
+
 import javax.swing.JScrollPane;
 import javax.swing.Timer;
 
@@ -41,6 +41,7 @@ public class Ventana extends JFrame {
         add(new JScrollPane(lienzo), BorderLayout.CENTER);
 
         JPanel controles = new JPanel();
+
         for (String name : new String[] { "A", "B" }) {
             JButton btnClonar = new JButton("Clonar " + name);
             btnClonar.addActionListener(e -> {
@@ -75,6 +76,16 @@ public class Ventana extends JFrame {
         });
 
         refresco.start();
+
+        JButton btnReiniciar = new JButton();
+        btnReiniciar.addActionListener(e -> {
+            pista.reiniciar();
+
+            estado.setText("En carrera..");
+            refresco.restart();
+            lienzo.repaint();
+        });
+        controles.add(btnReiniciar);
 
         setDefaultCloseOperation(EXIT_ON_CLOSE);
         pack();
