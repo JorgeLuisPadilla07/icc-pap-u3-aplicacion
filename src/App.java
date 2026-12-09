@@ -7,11 +7,12 @@ public class App {
         SwingUtilities.invokeLater(() -> {
             Pista pista = new Pista(1000);
 
-            pista.agregar(new Corredor("A", Color.RED, 0));
-            pista.agregar(new Corredor("B", Color.BLUE, 0));
-            
+            pista.agregar(new Corredor("A", 0, Color.RED));
+            pista.agregar(new Corredor("B", 0, Color.GREEN));
+
             new Ventana(pista).setVisible(true);
             pista.iniciar();
+
         });
     }
 }

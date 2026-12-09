@@ -11,6 +11,8 @@ public class Pista {
     private String ganador;
     private boolean iniciada;
 
+    private int secuencia;
+
     public Pista(int meta){
         this.meta = meta;
         corredores = new ArrayList<>();
@@ -29,7 +31,7 @@ public class Pista {
         }
         iniciada = true;
         for (Corredor c : corredores) {
-            new HiloCorredor(c, this).start();
+            new HiloCorredor(this, c).start();
         }
     }
 
@@ -64,5 +66,22 @@ public class Pista {
                 .toList(),
             ganador
         );
+    }
+
+    public synchronized void clonar(String nombre){
+        if(!iniciada || ganador != null){
+            return;
+        }
+
+        for(Corredor c : corredores){
+            if(c.nombre.equals(nombre)){
+                Corredor clone = c.copiar(nombre + " - " + (++secuencia));
+                corredores.add(clone);
+
+                new HiloCorredor(this, clone).start();
+
+                return;
+            }
+        }
     }
 }   

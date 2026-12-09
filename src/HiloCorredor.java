@@ -1,28 +1,28 @@
 /**
  * HiloCorredor clase hilo
- * 
  */
 public class HiloCorredor extends Thread {
-    private final Corredor corredor;
-    private final Pista pista;
 
-    public HiloCorredor(Corredor corredor, Pista pista) {
+    private final Pista pista;
+    private final Corredor corredor;
+
+    // Inyectar las dependencias
+    public HiloCorredor(Pista pista, Corredor corredor) {
         super(corredor.nombre);
         this.corredor = corredor;
         this.pista = pista;
     }
 
-    //Al ser un hilo
-    //Sobreescribir el metodo run
-
+    // al ser un hilo
+    // sobreescribir el metodo run
     @Override
     public void run() {
         try {
             while (pista.avanzar(corredor)) {
-                Thread.sleep(pista.pausa(corredor));    
+                Thread.sleep(pista.pausa(corredor));
             }
-        } catch (InterruptedException e) {
+        } catch (Exception e) {
+            Thread.currentThread().interrupt();
         }
     }
-    
 }

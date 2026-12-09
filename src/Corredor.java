@@ -6,16 +6,22 @@ public class Corredor {
     final Color color;
     int x;
 
-    public Corredor(String nombre, Color color, int x) {
+    public Corredor(String nombre, int x, Color color) {
         this.nombre = nombre;
-        this.color = color;
         this.x = x;
+        this.color = color;
     }
 
     public int paso() {
         return ThreadLocalRandom.current().nextInt(3, 12);
     }
+
     public int pausa() {
         return ThreadLocalRandom.current().nextInt(60, 160);
+    }
+
+
+    public Corredor copiar(String nombre) {
+        return new Corredor(nombre, x, color);
     }
 }
