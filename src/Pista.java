@@ -131,4 +131,10 @@ public class Pista {
             corredor.mitadVelocidad();
         }
     }
+
+    public synchronized void cambiarColores() {
+        for (Corredor corredor : corredores) {
+            corredor.colorRandom();
+        }
+    }
 }

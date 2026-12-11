@@ -1,18 +1,10 @@
-## Getting Started
+# Carrera de Hilos
 
-Welcome to the VS Code Java world. Here is a guideline to help you get started to write Java code in Visual Studio Code.
+## v4.0.1 
+Ahora los corredores son circulos y cuando pasas el mouse encima se vuelven cuadrados.
 
-## Folder Structure
+## v4.0.2
+Se agrego un boton que baja la velocidad de todos a la mitad. Si lo vuelves a aplastar regresan a la normal.
 
-The workspace contains two folders by default, where:
-
-- `src`: the folder to maintain sources
-- `lib`: the folder to maintain dependencies
-
-Meanwhile, the compiled output files will be generated in the `bin` folder by default.
-
-> If you want to customize the folder structure, open `.vscode/settings.json` and update the related settings there.
-
-## Dependency Management
-
-The `JAVA PROJECTS` view allows you to manage your dependencies. More details can be found [here](https://github.com/microsoft/vscode-java-dependency#manage-dependencies).
+## v4.0.3
+Si presionas la tecla C todos los corredores cambian a un color random.

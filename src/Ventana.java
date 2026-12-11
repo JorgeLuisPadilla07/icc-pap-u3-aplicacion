@@ -7,6 +7,11 @@ import java.awt.Rectangle;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseMotionAdapter;
+import java.awt.event.ActionEvent;
+import java.awt.event.KeyEvent;
+import javax.swing.AbstractAction;
+import javax.swing.JComponent;
+import javax.swing.KeyStroke;
 
 import javax.swing.JButton;
 import javax.swing.JFrame;
@@ -14,6 +19,7 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 
 import javax.swing.JScrollPane;
+import javax.swing.KeyStroke;
 import javax.swing.Timer;
 
 public class Ventana extends JFrame {
@@ -103,7 +109,7 @@ public class Ventana extends JFrame {
 
         refresco.start();
 
-        JButton btnReiniciar = new JButton();
+        JButton btnReiniciar = new JButton("Reiniciar");
         btnReiniciar.addActionListener(e -> {
             pista.reiniciar();
 
@@ -112,6 +118,16 @@ public class Ventana extends JFrame {
             lienzo.repaint();
         });
         controles.add(btnReiniciar);
+
+        // Al presionar la tecla C, todos cambian a un color random
+        getRootPane().getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW)
+                .put(KeyStroke.getKeyStroke(KeyEvent.VK_C, 0), "colores");
+        getRootPane().getActionMap().put("colores", new AbstractAction() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                pista.cambiarColores();
+            }
+        });
 
         setDefaultCloseOperation(EXIT_ON_CLOSE);
         pack();
