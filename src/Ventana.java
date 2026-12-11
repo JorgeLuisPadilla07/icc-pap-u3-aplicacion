@@ -132,11 +132,12 @@ public class Ventana extends JFrame {
             g.drawLine(IZQ, y + 35, metaX, y + 35);
 
             g.setColor(c.color());
-            g.fillRect(
-                    IZQ + c.x(),
-                    y,
-                    Pista.LADO,
-                    Pista.LADO);
+            Rectangle cuadrado = new Rectangle(IZQ + c.x(), y, Pista.LADO, Pista.LADO);
+            if (mouse != null && cuadrado.contains(mouse)) {
+                g.fillRect(IZQ + c.x(), y, Pista.LADO, Pista.LADO); // mouse encima: cuadrado
+            } else {
+                g.fillOval(IZQ + c.x(), y, Pista.LADO, Pista.LADO); // normal: círculo
+            }
 
             y += ALTO;
         }
