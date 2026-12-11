@@ -9,6 +9,7 @@ public class Corredor {
     private final Velocidad normal = new VelocidadNormal();
 
     private Velocidad velocidad = normal;
+    private boolean mitad = false;
 
     public Corredor(String nombre, int x, Color color) {
         this.nombre = nombre;
@@ -21,8 +22,12 @@ public class Corredor {
     }
 
     public long pausa() {
-        //return ThreadLocalRandom.current().nextInt(60, 160);
-        return velocidad.pausa();
+        long p = velocidad.pausa();
+        return mitad ? p * 2 : p; // el doble de pausa = la mitad de velocidad
+    }
+
+    public void mitadVelocidad() {
+        mitad = !mitad; // un clic activa, otro clic desactiva
     }
 
 

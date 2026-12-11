@@ -71,6 +71,10 @@ public class Ventana extends JFrame {
             controles.add(btnClonar);
         }
 
+        JButton btnMitad = new JButton("Mitad velocidad");
+        btnMitad.addActionListener(e -> {pista.mitadVelocidad();});
+        controles.add(btnMitad);
+
         controles.add(estado);
         // FRAME -> controles
         add(controles, BorderLayout.SOUTH);

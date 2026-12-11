@@ -125,4 +125,10 @@ public class Pista {
             corredor.acelerar(ganador == null && corredor.nombre.equals(nombre));
         }
     }
+
+    public synchronized void mitadVelocidad() {
+        for (Corredor corredor : corredores) {
+            corredor.mitadVelocidad();
+        }
+    }
 }
