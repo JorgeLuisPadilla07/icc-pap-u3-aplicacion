@@ -19,7 +19,6 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 
 import javax.swing.JScrollPane;
-import javax.swing.KeyStroke;
 import javax.swing.Timer;
 
 public class Ventana extends JFrame {
